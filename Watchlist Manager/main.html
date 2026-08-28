@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Media Codex</title>
+
+    <link
+        rel="stylesheet"
+        href="main.css"
+    >
+</head>
+
+<body>
+
+    <!-- =====================================================
+         BACKGROUND DECORATION
+    ====================================================== -->
+
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+
+    <!-- =====================================================
+         MAIN APP
+    ====================================================== -->
+
+    <main class="app-shell">
+
+
+        <!-- =================================================
+             HEADER
+        ================================================== -->
+
+        <header class="site-header">
+
+            <div class="brand-area">
+
+                <div class="brand-icon">
+                    ✦
+                </div>
+
+                <div>
+                    <p class="eyebrow">
+                        PERSONAL MEDIA LIBRARY
+                    </p>
+
+                    <h1>
+                        Media Codex
+                    </h1>
+
+                    <p class="tagline">
+                        A quiet place for stories waiting to be watched.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="header-actions">
+
+                <button
+                    class="button button-soft"
+                    id="addSeriesButton"
+                    type="button"
+                >
+                    <span>＋</span>
+                    Add Series
+                </button>
+
+
+                <button
+                    class="button button-soft"
+                    id="bulkAddButton"
+                    type="button"
+                >
+                    <span>▤</span>
+                    Bulk Add
+                </button>
+
+
+                <button
+                    class="button button-primary"
+                    id="randomButton"
+                    type="button"
+                >
+                    <span>✦</span>
+                    Random
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- =================================================
+             SEARCH
+        ================================================== -->
+
+        <section class="search-area">
+
+            <div class="search-box">
+
+                <span class="search-icon">
+                    ⌕
+                </span>
+
+                <input
+                    id="searchInput"
+                    type="search"
+                    placeholder="Search your collection..."
+                    autocomplete="off"
+                >
+
+                <span class="search-hint">
+                    Search titles & notes
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             RANDOM SUGGESTION
+        ================================================== -->
+
+        <section
+            class="random-panel hidden"
+            id="randomPanel"
+        >
+
+            <div class="random-decoration">
+                ✦
+            </div>
+
+
+            <div class="random-content">
+
+                <p class="panel-label">
+                    TONIGHT'S SUGGESTION
+                </p>
+
+                <h2 id="randomTitle">
+                    Nothing to suggest.
+                </h2>
+
+                <p id="randomDescription">
+                    Your Watchlist is empty.
+                </p>
+
+            </div>
+
+
+            <div class="random-actions">
+
+                <button
+                    class="button button-primary"
+                    id="randomWatchButton"
+                    type="button"
+                >
+                    Watch Now
+                </button>
+
+
+                <button
+                    class="button button-soft"
+                    id="randomOngoingButton"
+                    type="button"
+                >
+                    Add to Ongoing
+                </button>
+
+
+                <button
+                    class="button button-quiet"
+                    id="pickAgainButton"
+                    type="button"
+                >
+                    Pick Again
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             CURRENTLY WATCHING
+        ================================================== -->
+
+        <section class="library-section current-section">
+
+            <div class="section-heading">
+
+                <div class="section-heading-content">
+
+                    <p class="section-kicker">
+                        RIGHT NOW
+                    </p>
+
+                    <h2>
+                        Currently Watching
+                    </h2>
+
+                    <p class="section-subheader">
+                        A series you are currently binge-watching right now.
+                    </p>
+
+                </div>
+
+
+                <span class="limit-badge">
+                    01 MAX
+                </span>
+
+            </div>
+
+
+            <div
+                class="series-grid"
+                id="currentlyWatchingList"
+            ></div>
+
+        </section>
+
+
+        <!-- =================================================
+             ONGOING
+        ================================================== -->
+
+        <section class="library-section">
+
+            <div class="section-heading">
+
+                <div class="section-heading-content">
+
+                    <p class="section-kicker">
+                        FOLLOWING
+                    </p>
+
+                    <h2>
+                        Ongoing Series
+                    </h2>
+
+                    <p class="section-subheader">
+                        A series currently in production with upcoming episodes left to broadcast.
+                    </p>
+
+                </div>
+
+
+                <span class="section-number">
+                    02
+                </span>
+
+            </div>
+
+
+            <div
+                class="series-grid"
+                id="ongoingList"
+            ></div>
+
+        </section>
+
+
+        <!-- =================================================
+             WATCHLIST
+        ================================================== -->
+
+        <section class="library-section">
+
+            <div class="section-heading">
+
+                <div class="section-heading-content">
+
+                    <p class="section-kicker">
+                        WAITING
+                    </p>
+
+                    <h2>
+                        Watchlist
+                    </h2>
+
+                    <p class="section-subheader">
+                        A list of series you haven't watched yet and want to watch someday.
+                    </p>
+
+                </div>
+
+
+                <span class="section-number">
+                    03
+                </span>
+
+            </div>
+
+
+            <div
+                class="series-grid"
+                id="watchlistList"
+            ></div>
+
+        </section>
+
+
+        <!-- =================================================
+             FINISHED
+        ================================================== -->
+
+        <section class="library-section">
+
+            <div class="section-heading">
+
+                <div class="section-heading-content">
+
+                    <p class="section-kicker">
+                        ARCHIVE
+                    </p>
+
+                    <h2>
+                        Finished Watching
+                    </h2>
+
+                    <p class="section-subheader">
+                        Series you have personally finished watching.
+                    </p>
+
+                </div>
+
+
+                <span class="section-number">
+                    04
+                </span>
+
+            </div>
+
+
+            <div
+                class="series-grid"
+                id="finishedList"
+            ></div>
+
+        </section>
+
+
+        <!-- =================================================
+             FOOTER
+        ================================================== -->
+
+        <footer class="site-footer">
+
+            <span>
+                MEDIA CODEX
+            </span>
+
+            <span class="footer-dot">
+                •
+            </span>
+
+            <span>
+                Take your time.
+            </span>
+
+        </footer>
+
+    </main>
+
+
+    <!-- =====================================================
+         ADD / EDIT DIALOG
+    ====================================================== -->
+
+    <dialog id="seriesDialog">
+
+        <div class="dialog-paper">
+
+            <div class="dialog-header">
+
+                <div>
+
+                    <p class="eyebrow">
+                        MEDIA CODEX
+                    </p>
+
+                    <h2 id="dialogTitle">
+                        Add a Series
+                    </h2>
+
+                </div>
+
+
+                <button
+                    class="dialog-close"
+                    id="closeDialogButton"
+                    type="button"
+                    aria-label="Close"
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+            <form id="seriesForm">
+
+                <input
+                    type="hidden"
+                    id="editId"
+                >
+
+
+                <label for="titleInput">
+                    Title
+                </label>
+
+                <input
+                    id="titleInput"
+                    type="text"
+                    maxlength="200"
+                    placeholder="What are you watching?"
+                    required
+                >
+
+
+                <label for="descriptionInput">
+                    Notes
+                    <span>optional</span>
+                </label>
+
+                <textarea
+                    id="descriptionInput"
+                    rows="5"
+                    maxlength="1000"
+                    placeholder="A little note about this series..."
+                ></textarea>
+
+
+                <div
+                    class="category-note"
+                    id="categoryNote"
+                >
+                    New entries are added to your Watchlist.
+                </div>
+
+
+                <div class="dialog-actions">
+
+                    <button
+                        class="button button-quiet"
+                        id="cancelDialogButton"
+                        type="button"
+                    >
+                        Cancel
+                    </button>
+
+
+                    <button
+                        class="button button-primary"
+                        type="submit"
+                    >
+                        Save Entry
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- =====================================================
+         BULK ADD DIALOG
+    ====================================================== -->
+
+    <dialog id="bulkDialog">
+
+        <div class="dialog-paper bulk-dialog-paper">
+
+            <div class="dialog-header">
+
+                <div>
+
+                    <p class="eyebrow">
+                        LIBRARY IMPORT
+                    </p>
+
+                    <h2>
+                        Bulk Add Series
+                    </h2>
+
+                </div>
+
+
+                <button
+                    class="dialog-close"
+                    id="closeBulkDialogButton"
+                    type="button"
+                    aria-label="Close"
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+            <div class="bulk-introduction">
+
+                <p>
+                    Paste one title per line.
+                    Choose where you want them stored.
+                </p>
+
+                <p class="bulk-note">
+                    Currently Watching is intentionally unavailable
+                    here because it can only contain one title.
+                </p>
+
+            </div>
+
+
+            <label for="bulkInput">
+                Series titles
+            </label>
+
+            <textarea
+                id="bulkInput"
+                class="bulk-textarea"
+                placeholder="Lovely Complex&#10;Frieren&#10;One Piece&#10;Skip and Loafer"
+            ></textarea>
+
+
+            <div class="bulk-count">
+
+                <span>
+                    Titles detected
+                </span>
+
+                <strong id="bulkCount">
+                    0
+                </strong>
+
+            </div>
+
+
+            <div class="bulk-category">
+
+                <p>
+                    Add these to:
+                </p>
+
+
+                <div class="category-options">
+
+                    <label class="category-option">
+
+                        <input
+                            type="radio"
+                            name="bulkStatus"
+                            value="watchlist"
+                            checked
+                        >
+
+                        <span>
+                            Watchlist
+                        </span>
+
+                    </label>
+
+
+                    <label class="category-option">
+
+                        <input
+                            type="radio"
+                            name="bulkStatus"
+                            value="ongoing"
+                        >
+
+                        <span>
+                            Ongoing
+                        </span>
+
+                    </label>
+
+
+                    <label class="category-option">
+
+                        <input
+                            type="radio"
+                            name="bulkStatus"
+                            value="finished"
+                        >
+
+                        <span>
+                            Finished
+                        </span>
+
+                    </label>
+
+                </div>
+
+            </div>
+
+
+            <div class="dialog-actions">
+
+                <button
+                    class="button button-quiet"
+                    id="cancelBulkButton"
+                    type="button"
+                >
+                    Cancel
+                </button>
+
+
+                <button
+                    class="button button-primary"
+                    id="importBulkButton"
+                    type="button"
+                >
+                    Import Titles
+                </button>
+
+            </div>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- =====================================================
+         DELETE CONFIRMATION
+    ====================================================== -->
+
+    <dialog id="deleteDialog">
+
+        <div class="dialog-paper delete-paper">
+
+            <div class="delete-symbol">
+                !
+            </div>
+
+
+            <p class="eyebrow">
+                PERMANENT ACTION
+            </p>
+
+
+            <h2>
+                Delete this entry?
+            </h2>
+
+
+            <p class="delete-message">
+
+                Are you sure you want to delete
+
+                <strong id="deleteTitle">
+                    "Series Name"
+                </strong>?
+
+            </p>
+
+
+            <p class="delete-warning">
+                This action cannot be undone.
+            </p>
+
+
+            <div class="dialog-actions">
+
+                <button
+                    class="button button-quiet"
+                    id="cancelDeleteButton"
+                    type="button"
+                >
+                    Cancel
+                </button>
+
+
+                <button
+                    class="button button-danger"
+                    id="confirmDeleteButton"
+                    type="button"
+                >
+                    Delete
+                </button>
+
+            </div>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- =====================================================
+         TOAST
+    ====================================================== -->
+
+    <div
+        class="toast"
+        id="toast"
+        role="status"
+        aria-live="polite"
+    ></div>
+
+
+    <script src="main.js"></script>
+
+</body>
+
+</html>
